@@ -1,44 +1,48 @@
-<h1>Customize Keyboard Shortcuts (Enhanced Edition)</h1>
+<h1>Customize Keyboard Shortcuts — Édition Améliorée</h1>
 
-<p>An advanced keyboard shortcuts manager and interactive visualizer for Anki. Inspired by Adobe After Effects and professional creative software suites, this add-on brings a visual keyboard map, automatic Windows layout detection, and third-party add-on shortcut discovery to Anki.</p>
-
-<hr>
-
-<h2>Key Features</h2>
-<ul>
-  <li><b>Interactive Virtual Keyboard</b>: Live graphical layout rendering key mappings dynamically as you press or select modifiers (<code>Ctrl</code>, <code>Alt</code>, <code>Shift</code>).</li>
-  <li><b>Native Layout Detection</b>: Automatically adapts to your active system keyboard layout (<b>AZERTY</b>, <b>QWERTY</b>, <b>QWERTZ</b>, <b>Dvorak</b>, <b>Colemak</b>).</li>
-  <li><b>Third-Party Add-on Discovery</b>: Scans and displays shortcuts registered by other installed add-ons (EDN ecosystem, Card Management, Diff viewers, etc.).</li>
-  <li><b>Multi-Language Support</b>: Seamless localization in <b>French</b>, <b>English</b>, and <b>Chinese</b> with automatic Anki language detection.</li>
-  <li><b>Quick Key Sequence Capture</b>: Modal recorder to capture and assign shortcuts on the fly.</li>
-  <li><b>Search & Filter</b>: Instantly search by action name, key, or category.</li>
-</ul>
+<p><b>Gestionnaire visuel de raccourcis clavier pour Anki avec clavier virtuel interactif, détection de votre disposition système et découverte automatique des raccourcis d'autres add-ons.</b></p>
 
 <hr>
 
-<h2>How to Use</h2>
+<h2>Démarrage rapide en 30 secondes</h2>
 <ol>
-  <li>Go to <b>Tools</b> &gt; <b>Customize Keyboard Shortcuts...</b> in the main Anki window.</li>
-  <li>Click any key on the virtual keyboard to inspect its bound action, or browse actions by section (Main, Editor, Reviewer, Browser, etc.).</li>
-  <li>Double-click an action or click a key to modify the keybinding.</li>
-  <li>Click <b>Apply</b> to save your changes.</li>
+  <li>Installez l'add-on avec le code <b><code>353547840</code></b> et redémarrez Anki.</li>
+  <li>Appuyez sur <code>Ctrl + Alt + S</code> (ou ouvrez <code>Outils &gt; Customize Keyboard Shortcuts...</code>).</li>
+  <li>Cliquez sur une touche du clavier virtuel (ou double-cliquez sur une action) pour modifier un raccourci, puis cliquez sur <b>Appliquer</b>.</li>
 </ol>
 
 <hr>
 
-<h2>For Add-on Developers & Maintainers</h2>
-<p>Ensure zero shortcut conflicts for your users with zero friction:</p>
+<h2>Toutes les fonctionnalités</h2>
 <ul>
-  <li><b>Declarative Manifest (0 lines of code)</b>: Place a <code>shortcuts.json</code> at your add-on root to declare actions, scopes, defaults, and fallback combinations. The enhanced manager maps them to the virtual keyboard and prevents overlapping bindings automatically.</li>
-  <li><b>Dynamic Broker (<code>mw.shortcut_broker</code>)</b>: Query currently occupied keys via <code>broker.get_occupied()</code> or register actions dynamically with <code>broker.claim(...)</code>, enabling immediate conflict-free assignment and live hot-reloading without restarting Anki.</li>
+  <li><b>Clavier virtuel interactif</b> : visualise en direct les touches occupées selon les modificateurs (<code>Ctrl</code>, <code>Alt</code>, <code>Shift</code>) et détecte automatiquement votre disposition (<b>AZERTY</b>, <b>QWERTY</b>, <b>QWERTZ</b>, <b>Dvorak</b>, <b>Colemak</b>).</li>
+  <li><b>Découverte des add-ons tiers</b> : scanne et affiche les raccourcis déclarés par vos autres extensions (écosystème EDN, Diff Hunk, Alerte Fatigue, etc.) avec filtres dédiés (<i>Raccourcis Anki actifs</i> / <i>Raccourcis d'autres extensions</i>).</li>
+  <li><b>Enregistreur de touche à la volée</b> : capture instantanément la combinaison saisie sans taper son nom.</li>
+  <li><b>Actions rapides de gestion</b> : boutons <i>Modifier...</i>, <i>Effacer (Désactiver)</i>, <i>Réinitialiser</i> et <i>Tout restaurer</i> ; menu clic droit <i>Copier la valeur</i> et <i>Copier la ligne</i>.</li>
+  <li><b>Raccourcis bonus dans l'explorateur</b> : prend en charge le raccourci d'aperçu (<code>window_browser preview</code>) ainsi que l'ajout/suppression rapide de filtres sauvegardés (<code>save current filter</code> / <code>remove current filter</code>).</li>
+  <li><b>Multilingue</b> : français, anglais et chinois avec détection automatique de la langue d'Anki.</li>
 </ul>
-<p>See <code>DEVELOPER_PROTOCOL.md</code> on our GitHub repository for the full JSON schema and ready-to-use Python snippets.</p>
 
 <hr>
 
-<h2>Compatibility</h2>
+<h2>Pour les développeurs d'add-ons (zéro conflit)</h2>
 <ul>
-  <li>Anki 2.1.50+ up to latest Anki 24.x / 25.x+</li>
-  <li>Windows, macOS, and Linux</li>
-  <li>Qt6 & Qt5</li>
+  <li><b>Manifeste déclaratif (<code>shortcuts.json</code>)</b> : déclarez vos actions, portées, défauts et fallbacks à la racine de votre add-on sans une ligne de Python.</li>
+  <li><b>Broker dynamique (<code>mw.shortcut_broker</code>)</b> : appelez <code>broker.claim(...)</code> ou <code>broker.get_occupied()</code> pour obtenir automatiquement une touche libre et recharger à chaud sans redémarrer Anki.</li>
+</ul>
+
+<hr>
+
+<h2>Raccourci clavier</h2>
+<ul>
+  <li><code>Ctrl + Alt + S</code> (Fenêtre principale) : ouvrir le gestionnaire visuel de raccourcis clavier.</li>
+</ul>
+
+<hr>
+
+<h2>Compatibilité &amp; Crédits</h2>
+<ul>
+  <li>Code d'installation AnkiWeb : <b>353547840</b> (version amont : <code>1762336370</code>).</li>
+  <li>Anki 2.1.50+ jusqu'à Anki 24.x / 25.x+ (Qt5 &amp; Qt6, Windows / macOS / Linux).</li>
+  <li>Code source : <a href="https://github.com/Ficello/Anki-Customize-Keyboard-Shortcuts">github.com/Ficello/Anki-Customize-Keyboard-Shortcuts</a></li>
 </ul>
